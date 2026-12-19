@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Feedback</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 20px; background: #0A0E14; color: #E8ECF0;
+    font-family: sans-serif; font-size: 16px;
+  }
+  h1 { font-size: 20px; color: #FFD479; margin: 0 0 18px; }
+  label { display: block; margin: 14px 0 6px; color: #B8C2CC; }
+  input, select, textarea {
+    width: 100%; padding: 10px; border: 1px solid #2A343E; border-radius: 8px;
+    background: #161C24; color: #E8ECF0; font-size: 16px;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  button {
+    margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+    background: #FFD479; color: #141414; font-size: 17px; font-weight: bold;
+  }
+  #thanks { margin-top: 20px; color: #9FD8A8; font-size: 17px; display: none; }
+</style>
+</head>
+<body>
+  <h1 id="title">Feedback</h1>
+  <form id="feedbackForm" onsubmit="return submitForm(event)">
+    <label for="nickname" id="nicknameLabel">Nickname</label>
+    <input id="nickname" type="text" autocomplete="off">
+
+    <label for="ftype" id="typeLabel">Type</label>
+    <select id="ftype">
+      <option id="optBug" value="bug">Bug suggestion</option>
+      <option id="optExp" value="experience">Experience issue</option>
+      <option id="optOther" value="other">Other</option>
+    </select>
+
+    <label for="desc" id="descLabel">Description</label>
+    <textarea id="desc" autocomplete="off"></textarea>
+
+    <label for="contact" id="contactLabel">Contact (optional)</label>
+    <input id="contact" type="text" autocomplete="off">
+
+    <button id="submitBtn" type="submit">Submit</button>
+  </form>
+  <div id="thanks"></div>
+
+<script>
+  // 由原生层注入本地化文案；url 为后续可配置的线上提交地址（当前为空，本地占位不上传）
+  function applyTexts(o) {
+    if (!o) return;
+    var set = function(id, v) { var e = document.getElementById(id); if (e && v != null) e.textContent = v; };
+    set('title', o.title);
+    set('nicknameLabel', o.nickname);
+    set('typeLabel', o.type);
+    set('optBug', o.bug);
+    set('optExp', o.experience);
+    set('optOther', o.other);
+    set('descLabel', o.desc);
+    set('contactLabel', o.contact);
+    set('submitBtn', o.submit);
+    window.__thanks = o.thanks || '';
+    window.__submitUrl = o.url || '';
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    // 当前为本地占位表单：不实际上传，仅展示感谢文案
+    var t = document.getElementById('thanks');
+    t.textContent = window.__thanks || 'Thank you for your feedback';
+    t.style.display = 'block';
+    return false;
+  }
+</script>
+</body>
+</html>

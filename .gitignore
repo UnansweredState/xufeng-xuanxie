@@ -1,0 +1,22 @@
+# 成品安装包与签名文件
+*.apk
+*.idsig
+
+# 构建产物
+build/
+out/
+
+# 签名密钥库（绝不入库）
+*.keystore
+*.jks
+
+# 第三方二进制依赖
+libs/*.jar
+
+# 预览截图
+preview_out/
+
+# IDE 与系统文件
+.idea/
+local.properties
+.DS_Store
